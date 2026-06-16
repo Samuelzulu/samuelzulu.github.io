@@ -1,159 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Samuel Zulu — Computer Science student at Concordia University. Building clean, practical software.">
-        <title>Samuel Zulu | Portfolio</title>
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-        <link rel="stylesheet" href="css/styles.css">
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Samuel Zulu — Computer Science student at Concordia University. Building clean, practical software."
+    />
+    <title>Samuel Zulu | Portfolio</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
 
-    <body>
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">Samuel Zulu</div>
-                <div class="nav-center">
-                    <nav class="nav-links" id="primary-nav">
-                        <a href="index.html" class="active">Home</a>
-                        <a href="projects.html">Projects</a>
-                        <a href="about.html">About</a>
-                        <a href="contact.html">Contact</a>
-                        <a href="assets/Samuel_Zulu_Resume.pdf" class="resume-btn">Resume</a>
-                    </nav>
-                </div>
-                <button
-                    class="nav-toggle"
-                    aria-label="open menu"
-                    aria-expanded="false"
-                    aria-controls="primary-nav"
+  <body>
+    <header class="navbar">
+      <div class="container">
+        <div class="logo">Samuel Zulu</div>
+        <div class="nav-center">
+          <nav class="nav-links" id="primary-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="assets/Samuel_Zulu_Resume.pdf" class="resume-btn"
+              >Resume</a
+            >
+          </nav>
+        </div>
+        <button
+          class="nav-toggle"
+          aria-label="open menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+        >
+          <svg
+            id="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg
+            id="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            style="display: none"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-photo reveal">
+            <img src="assets/images/profile.jpg" alt="Samuel Zulu" />
+          </div>
+          <div class="hero-text reveal">
+            <p class="hero-subtitle">Computer Science @ Concordia University</p>
+            <h1>I build clean, practical software.</h1>
+            <p class="hero-description">
+              CS student in Montreal focused on web development, systems, and
+              shipping real projects through coursework and hackathons.
+            </p>
+            <div class="hero-actions">
+              <a href="projects.html" class="btn primary">View Projects</a>
+              <a href="contact.html" class="btn secondary">Get In Touch</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="projects" id="projects">
+        <div class="container">
+          <h2 class="section-title reveal">Featured Projects</h2>
+          <p class="section-intro reveal">A few things I've built recently.</p>
+
+          <div class="projects-grid">
+            <article class="project-card reveal">
+              <h3>Zambia Real Estate Platform</h3>
+              <p class="project-desc">
+                A full-stack real estate platform for the Zambian market with
+                three user roles — customer, agent, and admin. Frontend-first
+                workflow with React; backend with Node.js and PostgreSQL in
+                progress.
+              </p>
+              <div class="project-tags">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Samuelzulu/zambia-real-estate-platform"
+                  class="link"
+                  target="_blank"
+                  >GitHub</a
                 >
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-                    <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                </button>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <h3>Smart Email Manager</h3>
+              <p class="project-desc">
+                A full-stack Gmail automation tool with a custom rule engine for
+                classifying and prioritizing emails, paired with a React
+                analytics dashboard and FastAPI backend.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>React</span>
+                <span>Gmail API</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Samuelzulu/smart-email-manager"
+                  class="link"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <h3>Svens Web</h3>
+              <p class="project-desc">
+                A production website built for a keynote speaker client — with a
+                merch shop connected to Supabase, testimonial carousel, and a
+                serverless contact form. Part of a three-product client suite.
+              </p>
+              <div class="project-tags">
+                <span>React</span>
+                <span>Tailwind CSS</span>
+                <span>Supabase</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Samuelzulu/svens-web"
+                  class="link"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
+            </article>
+          </div>
+
+          <div class="view-all reveal">
+            <a href="projects.html" class="btn secondary"
+              >View All Projects →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Strip -->
+      <section class="cta-strip" id="contact">
+        <div class="container">
+          <div class="cta-inner reveal">
+            <div>
+              <h2>Want to work together?</h2>
+              <p>
+                I'm open to internships, collaborations, and interesting
+                projects.
+              </p>
             </div>
-        </header>
+            <a href="contact.html" class="btn primary">Let's Talk →</a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        <main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-text">
+          &copy; <span id="year"></span> Samuel Zulu • Montreal
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/Samuelzulu"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/samuel-zulu-51141b249/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+    </footer>
 
-            <!-- Hero -->
-            <section class="hero" id="home">
-                <div class="container">
-                    <div class="hero-photo reveal">
-                        <img src="assets/images/profile.jpg" alt="Samuel Zulu">
-                    </div>
-                    <div class="hero-text reveal">
-                        <p class="hero-subtitle">Computer Science @ Concordia University</p>
-                        <h1>I build clean, practical software.</h1>
-                        <p class="hero-description">
-                            CS student in Montreal focused on web development, systems, and shipping real projects through coursework and hackathons.
-                        </p>
-                        <div class="hero-actions">
-                            <a href="projects.html" class="btn primary">View Projects</a>
-                            <a href="contact.html" class="btn secondary">Get In Touch</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Featured Projects -->
-            <section class="projects" id="projects">
-                <div class="container">
-                    <h2 class="section-title reveal">Featured Projects</h2>
-                    <p class="section-intro reveal">A few things I've built recently.</p>
-
-                    <div class="projects-grid">
-
-                        <article class="project-card reveal">
-                            <h3>STM Crash Game</h3>
-                            <p class="project-desc">A Unity-based 2D game built for a hackathon, focusing on gameplay mechanics, collisions, and interactive elements.</p>
-                            <div class="project-tags">
-                                <span>Unity</span>
-                                <span>C#</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Samuelzulu/stm-crash-game" class="link" target="_blank">GitHub</a>
-                            </div>
-                        </article>
-
-                        <article class="project-card reveal">
-                            <h3>TakShop</h3>
-                            <p class="project-desc">A student marketplace platform with backend authentication, database modeling, and API design.</p>
-                            <div class="project-tags">
-                                <span>Python</span>
-                                <span>SQL</span>
-                                <span>APIs</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Samuelzulu/TakShop" class="link" target="_blank">GitHub</a>
-                            </div>
-                        </article>
-
-                        <article class="project-card reveal">
-                            <h3>Hybrid Student Well-Being Scheduler</h3>
-                            <p class="project-desc">A Python scheduling engine that builds a balanced weekly plan combining academics, wellness habits, and personal goals.</p>
-                            <div class="project-tags">
-                                <span>Python</span>
-                                <span>Pydantic</span>
-                                <span>Pytest</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Samuelzulu/wellbeing-scheduler" class="link" target="_blank">GitHub</a>
-                            </div>
-                        </article>
-
-                    </div>
-
-                    <div class="view-all reveal">
-                        <a href="projects.html" class="btn secondary">View All Projects →</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CTA Strip -->
-            <section class="cta-strip" id="contact">
-                <div class="container">
-                    <div class="cta-inner reveal">
-                        <div>
-                            <h2>Want to work together?</h2>
-                            <p>I'm open to internships, collaborations, and interesting projects.</p>
-                        </div>
-                        <a href="contact.html" class="btn primary">Let's Talk →</a>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-        <footer class="footer">
-            <div class="container footer-inner">
-                <p class="footer-text">&copy; <span id="year"></span> Samuel Zulu • Montreal</p>
-                <div class="footer-links">
-                    <a href="https://github.com/Samuelzulu" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/samuel-zulu-51141b249/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                </div>
-            </div>
-        </footer>
-
-        <script src="js/main.js"></script>
-    </body>
+    <script src="js/main.js"></script>
+  </body>
 </html>
