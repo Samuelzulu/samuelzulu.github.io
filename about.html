@@ -1,151 +1,287 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="About Samuel Zulu — 3rd year CS student at Concordia University, Montreal.">
-        <title>Samuel Zulu | About</title>
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-        <link rel="stylesheet" href="css/styles.css">
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="About Samuel Zulu — 3rd year CS student at Concordia University, Montreal."
+    />
+    <title>Samuel Zulu | About</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
 
-    <body>
-        <header class="navbar">
-            <div class="container">
-                <div class="logo">Samuel Zulu</div>
-                <div class="nav-center">
-                    <nav class="nav-links" id="primary-nav">
-                        <a href="index.html">Home</a>
-                        <a href="projects.html">Projects</a>
-                        <a href="about.html" class="active">About</a>
-                        <a href="contact.html">Contact</a>
-                        <a href="assets/Samuel_Zulu_Resume.pdf" class="resume-btn">Resume</a>
-                    </nav>
+  <body>
+    <header class="navbar">
+      <div class="container">
+        <div class="logo">Samuel Zulu</div>
+        <div class="nav-center">
+          <nav class="nav-links" id="primary-nav">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="about.html" class="active">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="assets/Samuel_Zulu_Resume.pdf?v=2" class="resume-btn"
+              >Resume</a
+            >
+          </nav>
+        </div>
+        <button
+          class="nav-toggle"
+          aria-label="open menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <!-- Dark Mode button -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+        >
+          <svg
+            id="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg
+            id="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            style="display: none"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-                    
-                </div>
+    <main>
+      <!-- Bio -->
+      <section class="about-page section" id="about">
+        <div class="container">
+          <h1 class="section-title reveal">About Me</h1>
+          <p class="about-bio reveal">
+            Hey, I'm Samuel — a 3rd year Computer Science student at Concordia
+            University in Montreal. I'm passionate about building software that
+            solves real problems, whether that's a web app, a backend system, or
+            a fun side project. I'm always looking to learn, grow, and
+            collaborate with others who share that same drive.
+          </p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" id="education">
+        <div class="container">
+          <h2 class="section-title reveal">Education</h2>
+          <div class="education-card reveal">
+            <div class="edu-header">
+              <h3>Concordia University</h3>
+              <span class="edu-year">2023 – Present</span>
+            </div>
+            <p class="edu-degree">Bachelor of Computer Science</p>
+            <p class="edu-detail">
+              Montreal, QC &mdash; Expected graduation Fall 2027
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section" id="skills">
+        <div class="container">
+          <h2 class="section-title reveal">Skills</h2>
+          <div class="skills-wrap">
+            <p class="skills-hint reveal">
+              Tap a skill to see what I've built with it.
+            </p>
+            <div class="skills-grid reveal">
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="python"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                Python
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="java"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                Java
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="c"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                C
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="sql"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                SQL
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="html"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                HTML
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="css"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                CSS
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="javascript"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                JavaScript
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="git"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                Git
+              </button>
+              <button
+                type="button"
+                class="skill-tag"
+                data-skill="linux"
+                aria-expanded="false"
+                aria-controls="skill-popover"
+              >
+                Linux
+              </button>
+            </div>
+
+            <!-- Skill popover (filled by js/main.js) -->
+            <div
+              class="skill-popover"
+              id="skill-popover"
+              role="dialog"
+              aria-modal="false"
+              aria-labelledby="skill-popover-title"
+              hidden
+            >
+              <span class="skill-popover-arrow" aria-hidden="true"></span>
+              <div class="skill-popover-header">
+                <h3 id="skill-popover-title"></h3>
                 <button
-                    class="nav-toggle"
-                    aria-label="open menu"
-                    aria-expanded="false"
-                    aria-controls="primary-nav"
+                  type="button"
+                  class="skill-popover-close"
+                  aria-label="Close"
                 >
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
+                  &times;
                 </button>
-                <!-- Dark Mode button -->
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-                    <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-                        <circle cx="12" cy="12" r="5"/>
-                        <line x1="12" y1="1" x2="12" y2="3"/>
-                        <line x1="12" y1="21" x2="12" y2="23"/>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                        <line x1="1" y1="12" x2="3" y2="12"/>
-                        <line x1="21" y1="12" x2="23" y2="12"/>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                    </svg>
-                </button>
+              </div>
+              <ul class="skill-popover-list"></ul>
             </div>
-        </header>
+          </div>
+        </div>
+      </section>
 
-        <main>
-
-            <!-- Bio -->
-            <section class="about-page section" id="about">
-                <div class="container">
-                    <h1 class="section-title reveal">About Me</h1>
-                    <p class="about-bio reveal">
-                        Hey, I'm Samuel — a 3rd year Computer Science student at Concordia University in Montreal.
-                        I'm passionate about building software that solves real problems, whether that's a web app,
-                        a backend system, or a fun side project. I'm always looking to learn, grow, and collaborate
-                        with others who share that same drive.
-                    </p>
-                </div>
-            </section>
-
-            <!-- Education -->
-            <section class="section" id="education">
-                <div class="container">
-                    <h2 class="section-title reveal">Education</h2>
-                    <div class="education-card reveal">
-                        <div class="edu-header">
-                            <h3>Concordia University</h3>
-                            <span class="edu-year">2022 – Present</span>
-                        </div>
-                        <p class="edu-degree">Bachelor of Computer Science</p>
-                        <p class="edu-detail">Montreal, QC &mdash; Expected graduation 2026</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Skills -->
-            <section class="section" id="skills">
-                <div class="container">
-                    <h2 class="section-title reveal">Skills</h2>
-                    <div class="skills-grid reveal">
-                        <div class="skill-tag">Python</div>
-                        <div class="skill-tag">Java</div>
-                        <div class="skill-tag">C</div>
-                        <div class="skill-tag">SQL</div>
-                        <div class="skill-tag">HTML</div>
-                        <div class="skill-tag">CSS</div>
-                        <div class="skill-tag">JavaScript</div>
-                        <div class="skill-tag">Git</div>
-                        <div class="skill-tag">Linux</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Hobbies -->
-            <section class="section" id="hobbies">
-                <div class="container">
-                    <h2 class="section-title reveal">Outside of Code</h2>
-                    <div class="hobbies-grid reveal">
-                        <div class="hobby-card">
-                            <span class="hobby-icon">🎮</span>
-                            <h4>Gaming</h4>
-                            <p>Competitive and casual — always down for a good game.</p>
-                        </div>
-                        <div class="hobby-card">
-                            <span class="hobby-icon">💻</span>
-                            <h4>Coding Projects</h4>
-                            <p>I build things for fun outside of school — always experimenting.</p>
-                        </div>
-                        <div class="hobby-card">
-                            <span class="hobby-icon">⚽</span>
-                            <h4>Sports</h4>
-                            <p>Big sports fan — watching and playing whenever I can.</p>
-                        </div>
-                        <div class="hobby-card">
-                            <span class="hobby-icon">🏋️</span>
-                            <h4>Fitness</h4>
-                            <p>Gym is part of the routine — keeps the mind sharp too.</p>
-                        </div>
-                        <div class="hobby-card">
-                            <span class="hobby-icon">🎵</span>
-                            <h4>Music</h4>
-                            <p>Always listening — music is in the background of everything I do.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-        <footer class="footer">
-            <div class="container">
-                <p>&copy; 2025 Samuel Zulu. All rights reserved.</p>
+      <!-- Hobbies -->
+      <section class="section" id="hobbies">
+        <div class="container">
+          <h2 class="section-title reveal">Outside of Code</h2>
+          <div class="hobbies-grid reveal">
+            <div class="hobby-card">
+              <span class="hobby-icon">🎮</span>
+              <h4>Gaming</h4>
+              <p>Competitive and casual — always down for a good game.</p>
             </div>
-        </footer>
+            <div class="hobby-card">
+              <span class="hobby-icon">💻</span>
+              <h4>Coding Projects</h4>
+              <p>
+                I build things for fun outside of school — always experimenting.
+              </p>
+            </div>
+            <div class="hobby-card">
+              <span class="hobby-icon">⚽</span>
+              <h4>Sports</h4>
+              <p>Big sports fan — watching and playing whenever I can.</p>
+            </div>
+            <div class="hobby-card">
+              <span class="hobby-icon">🏋️</span>
+              <h4>Fitness</h4>
+              <p>Gym is part of the routine — keeps the mind sharp too.</p>
+            </div>
+            <div class="hobby-card">
+              <span class="hobby-icon">🎵</span>
+              <h4>Music</h4>
+              <p>
+                Always listening — music is in the background of everything I
+                do.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        <script src="js/main.js"></script>
-    </body>
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> Samuel Zulu. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>
