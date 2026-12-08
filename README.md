@@ -1,70 +1,69 @@
-# Samuel Zulu — Portfolio Website - https://samuelzulu.github.io
+# Samuel Zulu — Portfolio
 
-This is my personal portfolio website where I showcase my projects, skills, and ongoing work as a Computer Science student at Concordia University.
+Personal portfolio for Samuel Zulu, computer science student at Concordia
+University in Montréal. Built like a record sleeve: a tracklist of work, a
+portrait in duotone, and a small drum machine because music is the constant.
 
-The goal of this site is to provide a clean, minimal place where recruiters, collaborators, and peers can learn more about me and the work I’m doing.
-
----
-
-## 🌐 Live Site
-*(Coming soon)*  
-This site will be deployed using GitHub Pages once the initial layout is complete.
+Live: https://samuelzulu.github.io
 
 ---
 
-## 🛠 Tech Stack
-- **HTML5** — semantic structure
-- **CSS3** — responsive layout (Flexbox & Grid)
-- **JavaScript** — interactivity (planned)
-- **Git & GitHub** — version control and deployment
+## Stack
 
-No frameworks are used in the initial version to strengthen core web fundamentals.
+- **HTML5** — semantic, multi-page, no build step
+- **CSS3** — custom design tokens, fluid type, grid/flex layout, dark art direction
+- **JavaScript** — vanilla; no frameworks, no dependencies
+- **Web Audio API** — the pocket sequencer (oscillators + noise, no samples)
+- **Git & GitHub Pages** — version control and hosting
 
----
-
-## 📂 Project Structure
-portfolio/
-│── index.html
-│── css/
-│   └── styles.css
-│── assets/
-│   └── (images, resume, etc.)
-│── README.md
+Type is Instrument Serif, Space Grotesk and JetBrains Mono, loaded from Google
+Fonts. Everything else is hand-written.
 
 ---
 
-## 🚧 Current Status
-This project is actively under development.
+## Structure
 
-### Completed
-- Base HTML structure
-- Semantic layout (navbar, hero, sections)
-- Initial CSS setup
-
-### In Progress
-- Projects section
-- Skills & About sections
-- Responsive styling
-
-### Planned
-- JavaScript interactions
-- Dark mode toggle
-- Live deployment
-- Project detail pages
+```
+├── index.html        Home — hero, selected work tracklist, about, stack, studio, contact
+├── projects.html     Full archive — nine projects as sleeve cards
+├── about.html        Bio, education, skills, off the clock
+├── contact.html      Contact links + FormSubmit form
+├── css/styles.css    The whole design system
+├── js/main.js        Menu, reveals, accordions, EQ, sequencer, skill popovers
+└── assets/           Résumé PDF, portrait, favicons
+```
 
 ---
 
-## 🎯 Purpose
-This portfolio serves two main purposes:
-1. To present my work and experience professionally
-2. To practice real-world web development skills alongside my coursework (e.g. SOEN 287)
+## Run locally
+
+No build step. Serve the folder, e.g.:
+
+```sh
+python3 -m http.server 4321 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:4321.
 
 ---
 
-## 📫 Contact
+## Notes
+
+- **Pocket studio** (homepage): a 16-step kick/snare/hat/bass sequencer. Audio
+  only starts on play — never autoplays — and stops when the tab is hidden.
+- **Skill popovers** (about page): powered by the `SKILL_PROJECTS` object at the
+  bottom of `js/main.js`; edit there to change what each skill shows.
+- **Contact form**: FormSubmit, posting to the Gmail address in `contact.html`.
+  The `_next` redirect points at the GitHub Pages URL.
+- **Portrait**: `assets/images/profile-web.jpg` is a resized copy of the original
+  `profile.jpg` (kept at full resolution).
+
+---
+
+## Contact
+
 - GitHub: https://github.com/Samuelzulu
-- LinkedIn: www.linkedin.com/in/samuel-zulu-51141b249
-
----
+- LinkedIn: https://www.linkedin.com/in/samuel-zulu-51141b249/
+- Email: samuel.zulu.dev@gmail.com
 
 © 2026 Samuel Zulu

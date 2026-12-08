@@ -5,358 +5,488 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Projects by Samuel Zulu — Unity games, backend systems, and more."
+      content="The full archive of Samuel Zulu's work — client builds, personal projects and experiments."
     />
-    <title>Samuel Zulu | Projects</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Work — Samuel Zulu</title>
+
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      // If the page's script fails to load, never leave content hidden.
+      window.addEventListener(
+        "error",
+        () => document.documentElement.classList.remove("js"),
+        true,
+      );
+    </script>
   </head>
 
   <body>
-    <header class="navbar">
-      <div class="container">
-        <div class="logo">Samuel Zulu</div>
-        <div class="nav-center">
-          <nav class="nav-links" id="primary-nav">
-            <a href="index.html">Home</a>
-            <a href="projects.html" class="active">Projects</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="assets/Samuel_Zulu_Resume.pdf?v=2" class="resume-btn"
-              >Resume</a
-            >
-          </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="index.html" aria-label="Samuel Zulu — home">
+          <span class="brand-mark">SZ</span>
+          <span class="brand-name">Samuel Zulu</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="projects.html" class="active">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn--sm" href="assets/Samuel_Zulu_Resume.pdf?v=3">
+            Résumé <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
         </div>
-        <button
-          class="nav-toggle"
-          aria-label="open menu"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-        >
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
-        <!-- Dark Mode button -->
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle dark mode"
-        >
-          <svg
-            id="icon-moon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg
-            id="icon-sun"
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            style="display: none"
-          >
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-        </button>
       </div>
     </header>
 
-    <main>
-      <section class="section" id="projects">
-        <div class="container">
-          <h1 class="section-title reveal">Projects</h1>
-          <p class="projects-intro reveal">
-            A collection of things I've built — from hackathon games to backend
-            systems to personal tools.
+    <div class="menu" id="mobile-menu">
+      <nav class="menu-list" aria-label="Mobile">
+        <a href="index.html"><span>00</span> Home</a>
+        <a href="projects.html"><span>01</span> Work</a>
+        <a href="about.html"><span>02</span> About</a>
+        <a href="contact.html"><span>03</span> Contact</a>
+      </nav>
+      <div class="menu-foot">
+        <a class="btn btn--sm" href="assets/Samuel_Zulu_Resume.pdf?v=3"
+          >Résumé ↗</a
+        >
+        <span class="mono">Montréal, QC</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="page-hero shell">
+        <p class="eyebrow reveal">Catalogue — 09 releases</p>
+        <h1 class="page-title reveal">The <em>archive</em>.</h1>
+        <div class="page-intro">
+          <p class="lede reveal">
+            Client builds, personal projects and a couple of things that only
+            exist because I wanted to see if I could make them work.
           </p>
-
-          <!-- Client Work -->
-          <h2
-            class="more-projects-title reveal"
-            style="font-size: 1.4rem; margin-bottom: 1.25rem"
-          >
-            Client Work
-          </h2>
-          <p
-            class="projects-intro reveal"
-            style="margin-top: -0.5rem; margin-bottom: 1.75rem"
-          >
-            A three-product suite built under contract for a keynote speaker and
-            author in Montreal.
+          <p class="reveal" style="color: var(--muted); font-size: 0.92rem">
+            Everything is on
+            <a
+              class="link-arrow"
+              href="https://github.com/Samuelzulu"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="font-size: 0.62rem"
+              >GitHub <span aria-hidden="true">↗</span></a
+            >
+            — read the code, open an issue, or tell me what you'd do differently.
           </p>
-
-          <div class="project-list">
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>Svens Web</h2>
-                <div class="project-tags">
-                  <span>React</span>
-                  <span>Tailwind CSS</span>
-                  <span>Supabase</span>
-                  <span>Vercel</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A professional website for a keynote speaker, author, and spoken
-                word artist. Features a rotating testimonials carousel, a
-                merchandise shop with orders saved to Supabase, and a contact
-                form delivered via EmailJS and a Vercel serverless function.
-                Deployed to production.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/svens-web"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>Svens App</h2>
-                <div class="project-tags">
-                  <span>React Native</span>
-                  <span>Expo</span>
-                  <span>TypeScript</span>
-                  <span>Supabase</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A mobile business management app for the same client. Covers the
-                full speaking workflow: event tracking with swipe gestures, a
-                finance dashboard auto-calculated from event data, a quote
-                generator with shareable output, and a live orders tab synced
-                from the website via Supabase.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/svens-app"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>Svens Steward</h2>
-                <div class="project-tags">
-                  <span>SwiftUI</span>
-                  <span>Core Data</span>
-                  <span>iOS</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A native iOS CRM built for the client to manage speaking
-                engagements and client relationships. Includes project and task
-                management with status tracking, a calendar view of upcoming
-                deadlines, and search and filter across all projects — fully
-                offline with Core Data persistence.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/svens-steward"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-          </div>
-
-          <!-- Personal Projects -->
-          <h2
-            class="more-projects-title reveal"
-            style="font-size: 1.4rem; margin-top: 3rem; margin-bottom: 1.25rem"
-          >
-            Personal Projects
-          </h2>
-
-          <div class="project-list">
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>Zambia Real Estate Platform</h2>
-                <div class="project-tags">
-                  <span>React</span>
-                  <span>Vite</span>
-                  <span>Node.js</span>
-                  <span>PostgreSQL</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A full-stack real estate platform for the Zambian market, built
-                with a friend using a frontend-first workflow. The frontend
-                covers three user roles — customer, agent, and admin — with
-                listings, agent profiles, dashboards, and a verification system.
-                Backend with JWT auth and PostgreSQL in progress.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/zambia-real-estate-platform"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>Smart Email Manager</h2>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>FastAPI</span>
-                  <span>React</span>
-                  <span>Gmail API</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A full-stack Gmail automation tool that classifies, labels,
-                prioritizes, and archives emails through a custom rule engine.
-                Built a React dashboard with Recharts for real-time analytics,
-                run history tracking, and a FastAPI backend with SQLite
-                persistence.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/smart-email-manager"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>STM Crash Game</h2>
-                <div class="project-tags">
-                  <span>Unity</span>
-                  <span>C#</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A Unity-based 2D game built for a hackathon. I designed and
-                implemented the core gameplay loop, collision system, and
-                interactive elements under a tight time constraint. My first
-                experience shipping a playable game end-to-end — a crash course
-                (pun intended) in rapid prototyping.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/stm-crash-game"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>TakShop</h2>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>SQL</span>
-                  <span>APIs</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A student marketplace platform built with a focus on backend
-                engineering. I designed the database schema, implemented
-                authentication, and built out a REST API for listings and user
-                management. The goal was a safe, simple way for students to buy
-                and sell on campus.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/TakShop"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-
-            <article class="project-list-card reveal">
-              <div class="project-list-header">
-                <h2>Hybrid Student Well-Being Scheduler</h2>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>Pydantic</span>
-                  <span>Pytest</span>
-                </div>
-              </div>
-              <p class="project-list-desc">
-                A scheduling engine that generates a balanced weekly plan by
-                blending academics, wellness habits, and personal goals. I used
-                Pydantic for data validation and Pytest for a full test suite.
-                Built this because I wanted a smarter way to plan my own week —
-                and it actually works.
-              </p>
-              <div class="project-list-links">
-                <a
-                  href="https://github.com/Samuelzulu/wellbeing-scheduler"
-                  class="btn primary"
-                  target="_blank"
-                  >GitHub</a
-                >
-              </div>
-            </article>
-          </div>
-
-          <!-- More -->
-          <h2 class="more-projects-title reveal">More</h2>
-          <ul class="more-projects reveal">
-            <li>
-              <span class="more-project-name">Fridge Food Tracker</span>
-              <span class="more-project-meta"
-                >Concept / team project — planning stage</span
-              >
-            </li>
-            <li>
-              <span class="more-project-name">Portfolio Website</span>
-              <span class="more-project-meta"
-                >This site — built from scratch with HTML, CSS &
-                JavaScript</span
-              >
-            </li>
-          </ul>
         </div>
+      </section>
+
+      <!-- ── Client work ──────────────────────── -->
+      <section class="archive-group shell" id="client">
+        <div class="archive-head">
+          <div>
+            <p class="eyebrow reveal" style="margin-bottom: 0.75rem">
+              Side A / Client
+            </p>
+            <h2 class="archive-title reveal">Svens — a three-product suite</h2>
+          </div>
+          <p class="archive-note reveal">
+            Built under contract for a keynote speaker, author and spoken-word
+            artist in Montréal. The website and mobile app share one Supabase
+            backend; the iOS CRM runs on-device.
+          </p>
+        </div>
+
+        <div class="archive-grid">
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--olive">
+              <span class="sleeve-num">01</span>
+              <span class="sleeve-code">SZV–001 / Web</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Svens Web</h3>
+              <p class="sleeve-meta">Client — production site</p>
+              <p class="sleeve-desc">
+                A professional site with a rotating testimonials carousel, a
+                merch shop whose orders land in Supabase, a contact form sent
+                through EmailJS, and merch order emails from a Vercel
+                serverless function. Deployed and in use.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">React</span>
+                <span class="track-tag">Tailwind</span>
+                <span class="track-tag">Supabase</span>
+                <span class="track-tag">Vercel</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/svens-web"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Client</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--plum">
+              <span class="sleeve-num">02</span>
+              <span class="sleeve-code">SZV–002 / iOS</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Svens App</h3>
+              <p class="sleeve-meta">Client — mobile</p>
+              <p class="sleeve-desc">
+                A mobile business manager for the same client, covering the full
+                speaking workflow: event tracking with swipe gestures, a finance
+                dashboard calculated from event data, a shareable quote
+                generator, and a live orders tab synced from the website.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">React Native</span>
+                <span class="track-tag">Expo</span>
+                <span class="track-tag">TypeScript</span>
+                <span class="track-tag">Supabase</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/svens-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Client</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--teal">
+              <span class="sleeve-num">03</span>
+              <span class="sleeve-code">SZV–003 / CRM</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Svens Steward</h3>
+              <p class="sleeve-meta">Client — native iOS</p>
+              <p class="sleeve-desc">
+                A native iOS CRM for managing speaking engagements and client
+                relationships. Project and task tracking with statuses, a
+                calendar of upcoming deadlines, and search across everything —
+                fully offline with Core Data.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">SwiftUI</span>
+                <span class="track-tag">Core Data</span>
+                <span class="track-tag">iOS</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/svens-steward"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Client</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── Personal ─────────────────────────── -->
+      <section class="archive-group shell" id="personal">
+        <div class="archive-head">
+          <div>
+            <p class="eyebrow reveal" style="margin-bottom: 0.75rem">
+              Side B / Personal
+            </p>
+            <h2 class="archive-title reveal">Built for the sake of building</h2>
+          </div>
+          <p class="archive-note reveal">
+            Coursework, hackathons and side quests. Some are polished, some are
+            in progress, all of them taught me something I still use.
+          </p>
+        </div>
+
+        <div class="archive-grid">
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--rust">
+              <span class="sleeve-num">04</span>
+              <span class="sleeve-code">SZV–004 / Full-stack</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Zambia Real Estate Platform</h3>
+              <p class="sleeve-meta">Personal — in progress</p>
+              <p class="sleeve-desc">
+                A full-stack real estate platform for the Zambian market, built
+                with a friend. Three roles — customer, agent, admin — each with
+                listings, profiles, dashboards and a verification flow. Frontend
+                complete; JWT auth and PostgreSQL next.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">React</span>
+                <span class="track-tag">Vite</span>
+                <span class="track-tag">Node.js</span>
+                <span class="track-tag">PostgreSQL</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/zambia-real-estate-platform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">In progress</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--slate">
+              <span class="sleeve-num">05</span>
+              <span class="sleeve-code">SZV–005 / Automation</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Smart Email Manager</h3>
+              <p class="sleeve-meta">Personal — shipped</p>
+              <p class="sleeve-desc">
+                A Gmail automation tool with a custom rule engine that
+                classifies, labels, prioritises and archives mail. A React
+                dashboard with Recharts analytics tracks runs and volume; the
+                FastAPI backend persists history in SQLite.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">Python</span>
+                <span class="track-tag">FastAPI</span>
+                <span class="track-tag">React</span>
+                <span class="track-tag">Gmail API</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/smart-email-manager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Shipped</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--ash">
+              <span class="sleeve-num">06</span>
+              <span class="sleeve-code">SZV–006 / Game</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">STM Crash Game</h3>
+              <p class="sleeve-meta">Hackathon — Unity</p>
+              <p class="sleeve-desc">
+                A 2D game built for a hackathon. I designed and implemented the
+                core gameplay loop, the collision system and the interactive
+                elements under a tight deadline — my first playable game shipped
+                end to end, and a crash course in rapid prototyping.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">Unity</span>
+                <span class="track-tag">C#</span>
+                <span class="track-tag">Game design</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/stm-crash-game"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Hackathon</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--teal">
+              <span class="sleeve-num">07</span>
+              <span class="sleeve-code">SZV–007 / Backend</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">TakShop</h3>
+              <p class="sleeve-meta">Coursework — marketplace</p>
+              <p class="sleeve-desc">
+                A student marketplace with a backend-first focus. I designed the
+                database schema, implemented authentication, and built the REST
+                API for listings and user management — a safe, simple way for
+                students to buy and sell on campus.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">Python</span>
+                <span class="track-tag">SQL</span>
+                <span class="track-tag">REST API</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/TakShop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Coursework</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--olive">
+              <span class="sleeve-num">08</span>
+              <span class="sleeve-code">SZV–008 / Tooling</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Well-Being Scheduler</h3>
+              <p class="sleeve-meta">Personal — 164 tests</p>
+              <p class="sleeve-desc">
+                A scheduling engine that generates a balanced weekly plan by
+                blending academics, wellness habits and personal goals. Pydantic
+                for validation, Pytest for a full suite — built because I wanted
+                a smarter way to plan my own week.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">Python</span>
+                <span class="track-tag">FastAPI</span>
+                <span class="track-tag">Pydantic</span>
+                <span class="track-tag">Pytest</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/wellbeing-scheduler"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Shipped</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sleeve reveal">
+            <div class="sleeve-art sleeve-art--plum">
+              <span class="sleeve-num">09</span>
+              <span class="sleeve-code">SZV–009 / Full-stack</span>
+              <span class="sleeve-disc" aria-hidden="true"></span>
+            </div>
+            <div class="sleeve-body">
+              <h3 class="sleeve-title">Smart Course Companion</h3>
+              <p class="sleeve-meta">Team project — SOEN 287</p>
+              <p class="sleeve-desc">
+                A multi-role course app with a student dashboard, grade tracker
+                and instructor screens, on a normalised six-table SQLite schema
+                with role-based access. My main work: the Node/Express API, JWT
+                auth, file uploads and the hand-built frontend.
+              </p>
+              <div class="sleeve-tags">
+                <span class="track-tag">Node.js</span>
+                <span class="track-tag">Express</span>
+                <span class="track-tag">SQLite</span>
+                <span class="track-tag">JWT</span>
+              </div>
+              <div class="sleeve-foot">
+                <a
+                  class="link-arrow"
+                  href="https://github.com/Samuelzulu/smartcourse-companion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code <span aria-hidden="true">↗</span></a
+                >
+                <span class="mono">Team</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── Loose ends ───────────────────────── -->
+      <section class="archive-group shell" id="more">
+        <div class="archive-head">
+          <div>
+            <p class="eyebrow reveal" style="margin-bottom: 0.75rem">
+              B-sides
+            </p>
+            <h2 class="archive-title reveal">Loose ends</h2>
+          </div>
+        </div>
+
+        <ul class="more-list reveal">
+          <li class="more-item">
+            <strong>Fridge Food Tracker</strong>
+            <span>Concept / team project — planning stage</span>
+          </li>
+          <li class="more-item">
+            <strong>This portfolio</strong>
+            <span>Hand-built — HTML, CSS, JavaScript, no frameworks</span>
+          </li>
+        </ul>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; <span id="year"></span> Samuel Zulu. All rights reserved.</p>
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <p class="footer-note">
+          © <span id="year">2026</span> Samuel Zulu — Montréal, QC<br />
+          Designed &amp; built from scratch. HTML, CSS, JavaScript, no
+          frameworks.
+        </p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="#main">Back to top ↑</a>
+        </div>
+        <span class="local-clock">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="local-time">Montréal —:—</span>
+        </span>
       </div>
     </footer>
 

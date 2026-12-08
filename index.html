@@ -5,228 +5,684 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Samuel Zulu — Computer Science student at Concordia University. Building clean, practical software."
+      content="Samuel Zulu — computer science student and developer in Montréal. Web apps, backends, and the occasional game, built with intention."
     />
-    <title>Samuel Zulu | Portfolio</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Samuel Zulu — Developer, Montréal</title>
+
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      // If the page's script fails to load, never leave content hidden.
+      window.addEventListener(
+        "error",
+        () => document.documentElement.classList.remove("js"),
+        true,
+      );
+    </script>
   </head>
 
   <body>
-    <header class="navbar">
-      <div class="container">
-        <div class="logo">Samuel Zulu</div>
-        <div class="nav-center">
-          <nav class="nav-links" id="primary-nav">
-            <a href="index.html" class="active">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="assets/Samuel_Zulu_Resume.pdf?v=2" class="resume-btn"
-              >Resume</a
-            >
-          </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell">
+        <a class="brand" href="index.html" aria-label="Samuel Zulu — home">
+          <span class="brand-mark">SZ</span>
+          <span class="brand-name">Samuel Zulu</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="projects.html">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn--sm" href="assets/Samuel_Zulu_Resume.pdf?v=3">
+            Résumé <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
         </div>
-        <button
-          class="nav-toggle"
-          aria-label="open menu"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-        >
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle dark mode"
-        >
-          <svg
-            id="icon-moon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg
-            id="icon-sun"
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            style="display: none"
-          >
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-        </button>
       </div>
     </header>
 
-    <main>
-      <!-- Hero -->
-      <section class="hero" id="home">
-        <div class="container">
-          <div class="hero-photo reveal">
-            <img src="assets/images/profile.jpg" alt="Samuel Zulu" />
+    <div class="menu" id="mobile-menu">
+      <nav class="menu-list" aria-label="Mobile">
+        <a href="index.html"><span>00</span> Home</a>
+        <a href="projects.html"><span>01</span> Work</a>
+        <a href="about.html"><span>02</span> About</a>
+        <a href="contact.html"><span>03</span> Contact</a>
+      </nav>
+      <div class="menu-foot">
+        <a
+          class="btn btn--sm"
+          href="assets/Samuel_Zulu_Resume.pdf?v=3"
+          >Résumé ↗</a
+        >
+        <span class="mono">Montréal, QC</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ── Hero ─────────────────────────────── -->
+      <section class="hero">
+        <div class="shell">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-top reveal">
+                <span class="eyebrow">Montréal, QC</span>
+                <span class="mono">Portfolio — 2026</span>
+              </div>
+
+              <h1 class="hero-name reveal">
+                <span class="line">Samuel</span>
+                <span class="line"><em>Zulu</em></span>
+              </h1>
+
+              <p class="hero-role reveal">
+                <span>Computer Science @ Concordia</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Web</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Backend</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Games</span>
+              </p>
+
+              <p class="hero-desc reveal">
+                I build software the way I listen to music — with intention,
+                texture, and a good low end. Web apps, APIs, and the occasional
+                playable thing, shipped from Montréal.
+              </p>
+
+              <div class="hero-actions reveal">
+                <a href="#work" class="btn btn--primary"
+                  >Selected work <span aria-hidden="true">↓</span></a
+                >
+                <a href="contact.html" class="btn">Get in touch</a>
+              </div>
+            </div>
+
+            <div class="hero-portrait reveal">
+              <div class="frame frame--offset">
+                <img
+                  src="assets/images/profile-web.jpg"
+                  alt="Portrait of Samuel Zulu"
+                  width="1019"
+                  height="1200"
+                  loading="eager"
+                />
+                <span class="portrait-tag">
+                  <span class="rec" aria-hidden="true"></span> Fig. 01 — SZ
+                </span>
+              </div>
+            </div>
           </div>
-          <div class="hero-text reveal">
-            <p class="hero-subtitle">Computer Science @ Concordia University</p>
-            <h1>I build clean, practical software.</h1>
-            <p class="hero-description">
-              CS student in Montreal focused on web development, systems, and
-              shipping real projects through coursework and hackathons.
-            </p>
-            <div class="hero-actions">
-              <a href="projects.html" class="btn primary">View Projects</a>
-              <a href="contact.html" class="btn secondary">Get In Touch</a>
+
+          <div class="hero-eq">
+            <canvas
+              class="eq-canvas"
+              id="hero-eq"
+              width="1200"
+              height="92"
+              aria-hidden="true"
+            ></canvas>
+            <div class="eq-meta">
+              <span>SIGNAL / IDLE</span>
+              <strong>92 BPM</strong>
+              <span>SIDE A</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Featured Projects -->
-      <section class="projects" id="projects">
-        <div class="container">
-          <h2 class="section-title reveal">Featured Projects</h2>
-          <p class="section-intro reveal">A few things I've built recently.</p>
+      <!-- ── Marquee ──────────────────────────── -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Software engineering</span><span class="star">✳</span>
+            <span>Full-stack web</span><span class="star">✳</span>
+            <span>Backend systems</span><span class="star">✳</span>
+            <span>Game dev</span><span class="star">✳</span>
+            <span>Montréal</span><span class="star">✳</span>
+            <span>Open to internships</span><span class="star">✳</span>
+          </div>
+          <div class="marquee-group">
+            <span>Software engineering</span><span class="star">✳</span>
+            <span>Full-stack web</span><span class="star">✳</span>
+            <span>Backend systems</span><span class="star">✳</span>
+            <span>Game dev</span><span class="star">✳</span>
+            <span>Montréal</span><span class="star">✳</span>
+            <span>Open to internships</span><span class="star">✳</span>
+          </div>
+        </div>
+      </div>
 
-          <div class="projects-grid">
-            <article class="project-card reveal">
-              <h3>Zambia Real Estate Platform</h3>
-              <p class="project-desc">
-                A full-stack real estate platform for the Zambian market with
-                three user roles — customer, agent, and admin. Frontend-first
-                workflow with React; backend with Node.js and PostgreSQL in
-                progress.
-              </p>
-              <div class="project-tags">
-                <span>React</span>
-                <span>Node.js</span>
-                <span>PostgreSQL</span>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Samuelzulu/zambia-real-estate-platform"
-                  class="link"
-                  target="_blank"
-                  >GitHub</a
-                >
+      <!-- ── Selected work ────────────────────── -->
+      <section class="section" id="work">
+        <div class="shell">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="eyebrow reveal">01 — Selected work</p>
+              <h2 class="section-title reveal">Things I've <em>shipped</em>.</h2>
+            </div>
+            <div class="section-aside reveal">
+              <span class="mono">05 selected / 09 total</span>
+              <a class="link-arrow" href="projects.html"
+                >Full archive <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+
+          <div class="tracklist">
+            <article class="track reveal">
+              <button
+                class="track-head"
+                type="button"
+                aria-expanded="false"
+                aria-controls="track-1"
+              >
+                <span class="track-num">01</span>
+                <span class="track-body">
+                  <span class="track-title">Svens Web</span>
+                  <span class="track-sub"
+                    >Client work — site, shop &amp; contact flow</span
+                  >
+                </span>
+                <span class="track-tags">
+                  <span class="track-tag">React</span>
+                  <span class="track-tag">Supabase</span>
+                </span>
+                <span class="track-toggle" aria-hidden="true"></span>
+                <span class="disc" aria-hidden="true"></span>
+              </button>
+              <div class="track-panel" id="track-1">
+                <div class="track-panel-inner">
+                  <div class="track-panel-body">
+                    <p>
+                      A production website for a keynote speaker, author and
+                      spoken-word artist. Rotating testimonials, a merch shop
+                      with orders saved to Supabase, a contact form sent through
+                      EmailJS, and merch order emails from a Vercel serverless
+                      function. Live and in use.
+                    </p>
+                    <div class="track-panel-links">
+                      <a
+                        class="btn btn--sm"
+                        href="https://github.com/Samuelzulu/svens-web"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code ↗</a
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
 
-            <article class="project-card reveal">
-              <h3>Smart Email Manager</h3>
-              <p class="project-desc">
-                A full-stack Gmail automation tool with a custom rule engine for
-                classifying and prioritizing emails, paired with a React
-                analytics dashboard and FastAPI backend.
-              </p>
-              <div class="project-tags">
-                <span>Python</span>
-                <span>FastAPI</span>
-                <span>React</span>
-                <span>Gmail API</span>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Samuelzulu/smart-email-manager"
-                  class="link"
-                  target="_blank"
-                  >GitHub</a
-                >
+            <article class="track reveal">
+              <button
+                class="track-head"
+                type="button"
+                aria-expanded="false"
+                aria-controls="track-2"
+              >
+                <span class="track-num">02</span>
+                <span class="track-body">
+                  <span class="track-title">Zambia Real Estate Platform</span>
+                  <span class="track-sub"
+                    >Personal — three-role marketplace, frontend-first</span
+                  >
+                </span>
+                <span class="track-tags">
+                  <span class="track-tag">React</span>
+                  <span class="track-tag">Node</span>
+                  <span class="track-tag">PostgreSQL</span>
+                </span>
+                <span class="track-toggle" aria-hidden="true"></span>
+                <span class="disc" aria-hidden="true"></span>
+              </button>
+              <div class="track-panel" id="track-2">
+                <div class="track-panel-inner">
+                  <div class="track-panel-body">
+                    <p>
+                      A full-stack real estate platform built with a friend for
+                      the Zambian market. Customers, agents and admins each get
+                      their own dashboard, listings and verification flow. The
+                      React frontend is done; JWT auth and PostgreSQL are in
+                      progress.
+                    </p>
+                    <div class="track-panel-links">
+                      <a
+                        class="btn btn--sm"
+                        href="https://github.com/Samuelzulu/zambia-real-estate-platform"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code ↗</a
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
 
-            <article class="project-card reveal">
-              <h3>Svens Web</h3>
-              <p class="project-desc">
-                A production website built for a keynote speaker client — with a
-                merch shop connected to Supabase, testimonial carousel, and a
-                serverless contact form. Part of a three-product client suite.
-              </p>
-              <div class="project-tags">
-                <span>React</span>
-                <span>Tailwind CSS</span>
-                <span>Supabase</span>
+            <article class="track reveal">
+              <button
+                class="track-head"
+                type="button"
+                aria-expanded="false"
+                aria-controls="track-3"
+              >
+                <span class="track-num">03</span>
+                <span class="track-body">
+                  <span class="track-title">Smart Email Manager</span>
+                  <span class="track-sub"
+                    >Personal — rule engine + analytics dashboard</span
+                  >
+                </span>
+                <span class="track-tags">
+                  <span class="track-tag">Python</span>
+                  <span class="track-tag">FastAPI</span>
+                  <span class="track-tag">React</span>
+                </span>
+                <span class="track-toggle" aria-hidden="true"></span>
+                <span class="disc" aria-hidden="true"></span>
+              </button>
+              <div class="track-panel" id="track-3">
+                <div class="track-panel-inner">
+                  <div class="track-panel-body">
+                    <p>
+                      Gmail automation with a custom rule engine that
+                      classifies, labels, prioritises and archives mail. The
+                      React dashboard tracks runs and volume with Recharts; the
+                      FastAPI backend keeps history in SQLite.
+                    </p>
+                    <div class="track-panel-links">
+                      <a
+                        class="btn btn--sm"
+                        href="https://github.com/Samuelzulu/smart-email-manager"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code ↗</a
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Samuelzulu/svens-web"
-                  class="link"
-                  target="_blank"
-                  >GitHub</a
-                >
+            </article>
+
+            <article class="track reveal">
+              <button
+                class="track-head"
+                type="button"
+                aria-expanded="false"
+                aria-controls="track-4"
+              >
+                <span class="track-num">04</span>
+                <span class="track-body">
+                  <span class="track-title">STM Crash Game</span>
+                  <span class="track-sub"
+                    >Hackathon — a playable game in a weekend</span
+                  >
+                </span>
+                <span class="track-tags">
+                  <span class="track-tag">Unity</span>
+                  <span class="track-tag">C#</span>
+                </span>
+                <span class="track-toggle" aria-hidden="true"></span>
+                <span class="disc" aria-hidden="true"></span>
+              </button>
+              <div class="track-panel" id="track-4">
+                <div class="track-panel-inner">
+                  <div class="track-panel-body">
+                    <p>
+                      A 2D Unity game built for a hackathon. I designed and
+                      implemented the core loop, collision and interactive
+                      elements under a hard deadline — my first time shipping a
+                      playable game end to end.
+                    </p>
+                    <div class="track-panel-links">
+                      <a
+                        class="btn btn--sm"
+                        href="https://github.com/Samuelzulu/stm-crash-game"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code ↗</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="track reveal">
+              <button
+                class="track-head"
+                type="button"
+                aria-expanded="false"
+                aria-controls="track-5"
+              >
+                <span class="track-num">05</span>
+                <span class="track-body">
+                  <span class="track-title">Well-Being Scheduler</span>
+                  <span class="track-sub"
+                    >Personal — scheduling engine, 164 tests</span
+                  >
+                </span>
+                <span class="track-tags">
+                  <span class="track-tag">Python</span>
+                  <span class="track-tag">Pydantic</span>
+                  <span class="track-tag">Pytest</span>
+                </span>
+                <span class="track-toggle" aria-hidden="true"></span>
+                <span class="disc" aria-hidden="true"></span>
+              </button>
+              <div class="track-panel" id="track-5">
+                <div class="track-panel-inner">
+                  <div class="track-panel-body">
+                    <p>
+                      A scheduling engine that balances academics, wellness
+                      habits and personal goals into a workable week. Pydantic
+                      keeps the data honest, Pytest keeps the logic honest — 164
+                      tests, built because I wanted a smarter way to plan my own
+                      week.
+                    </p>
+                    <div class="track-panel-links">
+                      <a
+                        class="btn btn--sm"
+                        href="https://github.com/Samuelzulu/wellbeing-scheduler"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Code ↗</a
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
           </div>
 
-          <div class="view-all reveal">
-            <a href="projects.html" class="btn secondary"
-              >View All Projects →</a
+          <div class="tracklist-foot reveal">
+            <a class="link-arrow" href="projects.html"
+              >All nine projects <span aria-hidden="true">↗</span></a
             >
           </div>
         </div>
       </section>
 
-      <!-- CTA Strip -->
-      <section class="cta-strip" id="contact">
-        <div class="container">
-          <div class="cta-inner reveal">
-            <div>
-              <h2>Want to work together?</h2>
+      <!-- ── About teaser ─────────────────────── -->
+      <section class="section" id="about">
+        <div class="shell split">
+          <div>
+            <p class="eyebrow reveal">02 — Side A / About</p>
+            <h2 class="about-statement reveal">
+              Third-year CS student. <em>Product-minded</em> developer.
+              Permanent aux duty.
+            </h2>
+            <div class="about-body reveal">
               <p>
-                I'm open to internships, collaborations, and interesting
-                projects.
+                I'm Samuel, a computer science student at Concordia University
+                in Montréal. I like the part of software where the thing
+                actually works — clean interfaces, sensible data models, and
+                code someone else can read six months later.
+              </p>
+              <p>
+                Most of what I know came from building: client work for a
+                speaker and author, a real estate platform, a Gmail automation
+                tool, a hackathon game. School gives me the fundamentals; side
+                projects give me the reps.
               </p>
             </div>
-            <a href="contact.html" class="btn primary">Let's Talk →</a>
+            <p class="reveal" style="margin-top: 1.75rem">
+              <a class="link-arrow" href="about.html"
+                >More about me <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+
+          <dl class="facts reveal">
+            <div class="fact">
+              <dt>Based</dt>
+              <dd>Montréal, QC</dd>
+            </div>
+            <div class="fact">
+              <dt>Studying</dt>
+              <dd>BCompSc, Concordia University — expected Fall 2027</dd>
+            </div>
+            <div class="fact">
+              <dt>Focus</dt>
+              <dd>Full-stack web, backend systems, game dev</dd>
+            </div>
+            <div class="fact">
+              <dt>Currently</dt>
+              <dd>Client work + personal projects, open to internships</dd>
+            </div>
+            <div class="fact">
+              <dt>Listening</dt>
+              <dd>Always something on. Usually too loud.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ── Stack ────────────────────────────── -->
+      <section class="section" id="stack">
+        <div class="shell">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="eyebrow reveal">03 — Tools</p>
+              <h2 class="section-title reveal">The <em>stack</em>.</h2>
+            </div>
+            <div class="section-aside reveal">
+              <span class="mono">Comfortable &amp; shipping</span>
+            </div>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-group reveal">
+              <h3>Languages</h3>
+              <div class="stack-row"><span>Python</span><span class="dot"></span></div>
+              <div class="stack-row"><span>JavaScript</span><span class="dot"></span></div>
+              <div class="stack-row"><span>Java</span><span class="dot"></span></div>
+              <div class="stack-row"><span>SQL</span><span class="dot"></span></div>
+              <div class="stack-row"><span>C</span><span class="dot"></span></div>
+            </div>
+
+            <div class="stack-group reveal">
+              <h3>Web &amp; mobile</h3>
+              <div class="stack-row"><span>React</span><span class="dot"></span></div>
+              <div class="stack-row"><span>React Native / Expo</span><span class="dot"></span></div>
+              <div class="stack-row"><span>Node.js / Express</span><span class="dot"></span></div>
+              <div class="stack-row"><span>FastAPI</span><span class="dot"></span></div>
+              <div class="stack-row"><span>HTML / CSS / Tailwind</span><span class="dot"></span></div>
+            </div>
+
+            <div class="stack-group reveal">
+              <h3>Tools &amp; data</h3>
+              <div class="stack-row"><span>Git &amp; GitHub</span><span class="dot"></span></div>
+              <div class="stack-row"><span>Linux</span><span class="dot"></span></div>
+              <div class="stack-row"><span>PostgreSQL / SQLite</span><span class="dot"></span></div>
+              <div class="stack-row"><span>Supabase</span><span class="dot"></span></div>
+              <div class="stack-row"><span>Unity / C#</span><span class="dot"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Off the clock ────────────────────── -->
+      <section class="section" id="off-clock">
+        <div class="shell">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="eyebrow reveal">04 — Off the clock</p>
+              <h2 class="section-title reveal">Music first, <em>then</em> code.</h2>
+            </div>
+            <div class="section-aside reveal">
+              <span class="mono">Pocket studio — try it</span>
+            </div>
+          </div>
+
+          <div class="clock-grid">
+            <div class="clock-copy reveal">
+              <p class="lede">
+                Music is the constant. It's on for the commute, the build, the
+                gym — basically the soundtrack to everything else on this page.
+                So I put a little drum machine here instead of a paragraph about
+                my hobbies.
+              </p>
+              <p class="mono">Web Audio · 16 steps · no samples</p>
+              <p class="text-muted" style="font-size: 0.92rem">
+                Click the grid to program it, hit play, drag the tempo. Sound
+                only starts when you ask it to.
+              </p>
+            </div>
+
+            <div class="studio reveal" id="studio">
+              <div class="studio-head">
+                <span class="studio-title">
+                  <span class="led" aria-hidden="true"></span>
+                  Pocket_01 — 16 step
+                </span>
+                <span class="studio-readout" id="studio-readout">STOPPED</span>
+              </div>
+
+              <div class="seq" id="seq" aria-label="Step sequencer">
+                <!-- steps injected by js/main.js -->
+              </div>
+
+              <div class="transport">
+                <button class="transport-play" type="button" id="seq-play">
+                  <span class="icon" aria-hidden="true"></span>
+                  <span class="label">Play pattern</span>
+                </button>
+
+                <label class="bpm">
+                  BPM
+                  <input
+                    type="range"
+                    id="seq-tempo"
+                    min="70"
+                    max="140"
+                    value="92"
+                    step="1"
+                  />
+                  <output id="seq-bpm">92</output>
+                </label>
+
+                <button class="ghost-btn" type="button" id="seq-clear">
+                  Clear
+                </button>
+              </div>
+
+              <p class="studio-hint">
+                Kick · snare · hat · bass — a C minor pocket. Made with
+                oscillators and noise, no audio files.
+              </p>
+            </div>
+          </div>
+
+          <div class="interests reveal">
+            <div class="interest">
+              <span class="interest-index">01</span>
+              <h3>Music</h3>
+              <p>The constant. Always on, usually loud, never background.</p>
+            </div>
+            <div class="interest">
+              <span class="interest-index">02</span>
+              <h3>Gaming</h3>
+              <p>Competitive and casual — always down for a good game.</p>
+            </div>
+            <div class="interest">
+              <span class="interest-index">03</span>
+              <h3>Football</h3>
+              <p>Watching and playing whenever I can get a game in.</p>
+            </div>
+            <div class="interest">
+              <span class="interest-index">04</span>
+              <h3>Fitness</h3>
+              <p>The gym is part of the routine — it keeps the mind sharp.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA ──────────────────────────────── -->
+      <section class="cta-band" id="contact">
+        <div class="shell cta-inner">
+          <p class="eyebrow reveal">05 — Contact</p>
+          <h2 class="cta-title reveal">
+            Let's make something worth <em>repeating</em>.
+          </h2>
+          <div class="cta-row reveal">
+            <a class="cta-mail" href="mailto:samuel.zulu.dev@gmail.com"
+              >samuel.zulu.dev@gmail.com</a
+            >
+            <div class="cta-links">
+              <a
+                href="https://github.com/Samuelzulu"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/samuel-zulu-51141b249/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn</a
+              >
+              <a href="assets/Samuel_Zulu_Resume.pdf?v=3">Résumé</a>
+            </div>
+          </div>
+          <div class="cta-row reveal">
+            <span class="mono" style="color: rgba(8, 8, 10, 0.6)"
+              >Open to internships, collaborations and good problems.</span
+            >
+            <a class="btn btn--dark" href="contact.html"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-text">
-          &copy; <span id="year"></span> Samuel Zulu • Montreal
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <p class="footer-note">
+          © <span id="year">2026</span> Samuel Zulu — Montréal, QC<br />
+          Designed &amp; built from scratch. HTML, CSS, JavaScript, no
+          frameworks.
         </p>
         <div class="footer-links">
-          <a
-            href="https://github.com/Samuelzulu"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/samuel-zulu-51141b249/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
+          <a href="projects.html">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="#main">Back to top ↑</a>
         </div>
+        <span class="local-clock">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="local-time">Montréal —:—</span>
+        </span>
       </div>
     </footer>
 

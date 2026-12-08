@@ -1,106 +1,462 @@
-// ── Mobile Nav Toggle ────────────────────────
-const toggleBtn = document.querySelector(".nav-toggle");
-const navMenu = document.querySelector(".nav-links");
+/* ============================================================
+   SAMUEL ZULU — portfolio scripts
+   01. Mobile menu
+   02. Scroll reveal
+   03. Tracklist accordions
+   04. Hero EQ
+   05. Pocket studio (sequencer)
+   06. Skill popovers
+   07. Footer: year + local time
+   08. Contact form confirmation
+   ============================================================ */
 
-if (toggleBtn && navMenu) {
-  toggleBtn.addEventListener("click", () => {
-    const isOpen = navMenu.classList.toggle("open");
-    toggleBtn.setAttribute("aria-expanded", String(isOpen));
-    toggleBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  });
+/* ── 01. Mobile menu ─────────────────────────── */
+(function initMenu() {
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (!toggle || !menu) return;
 
-  // Close menu when clicking a link (mobile)
-  navMenu.addEventListener("click", (e) => {
-    if (e.target.tagName.toLowerCase() === "a") {
-      navMenu.classList.remove("open");
-      toggleBtn.setAttribute("aria-expanded", "false");
-      toggleBtn.setAttribute("aria-label", "Open menu");
+  function setMenu(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.classList.toggle("is-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      const first = menu.querySelector("a");
+      if (first) first.focus({ preventScroll: true });
     }
-  });
-}
-
-// Dark Mode Toggle
-const themeToggle = document.getElementById("theme-toggle");
-const moon = document.getElementById("icon-moon");
-const sun = document.getElementById("icon-sun");
-
-if (themeToggle && moon && sun) {
-  // Apply saved preference on load
-  if (localStorage.getItem("theme") === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    moon.style.display = "none";
-    sun.style.display = "block";
   }
 
-  themeToggle.addEventListener("click", () => {
-    const isDark =
-      document.documentElement.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("theme", "light");
-      moon.style.display = "block";
-      sun.style.display = "none";
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("theme", "dark");
-      moon.style.display = "none";
-      sun.style.display = "block";
+  toggle.addEventListener("click", () => {
+    setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("is-open")) {
+      setMenu(false);
+      toggle.focus();
     }
   });
-}
 
-// Active Nav Highlight (index.html only)
-const sections = document.querySelectorAll("section[id]");
-const allNavLinks = document.querySelectorAll(".nav-links a");
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && menu.classList.contains("is-open")) {
+      setMenu(false);
+    }
+  });
+})();
 
-if (sections.length && allNavLinks.length) {
-  const sectionObserver = new IntersectionObserver(
+/* ── 02. Scroll reveal ───────────────────────── */
+(function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          allNavLinks.forEach((link) => link.classList.remove("active"));
-          const active = document.querySelector(
-            `.nav-links a[href="#${entry.target.id}"]`,
-          );
-          if (active) active.classList.add("active");
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.4 },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
   );
 
-  sections.forEach((section) => sectionObserver.observe(section));
-}
+  items.forEach((el) => observer.observe(el));
+})();
 
-// Footer Year
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+/* ── 03. Tracklist accordions ────────────────── */
+(function initTracks() {
+  document.querySelectorAll(".track").forEach((track) => {
+    const head = track.querySelector(".track-head");
+    const panel = track.querySelector(".track-panel");
+    if (!head || !panel) return;
 
-// Stagger Project Cards
-document.querySelectorAll(".project-card.reveal").forEach((card, i) => {
-  card.style.transitionDelay = `${i * 80}ms`;
-});
+    panel.setAttribute("aria-hidden", "true");
 
-// Reveal on Scroll
-const reveals = document.querySelectorAll(".reveal");
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
+    head.addEventListener("click", () => {
+      const open = track.classList.toggle("is-open");
+      head.setAttribute("aria-expanded", String(open));
+      panel.setAttribute("aria-hidden", String(!open));
     });
-  },
-  { threshold: 0.12 },
-);
+  });
+})();
 
-reveals.forEach((el) => revealObserver.observe(el));
+/* ── 04. Hero EQ ─────────────────────────────── */
+(function initEq() {
+  const canvas = document.getElementById("hero-eq");
+  if (!canvas) return;
 
-// ── Skill Popovers (about.html) ─────────────────
-// Edit this object to change what shows up for each skill.
-// Each entry: name, summary, optional link, optional tag (e.g. "Coursework").
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const BARS = 76;
+  const GAP = 2;
+  let width = 0;
+  let height = 0;
+  let raf = null;
+  let visible = true;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.max(1, Math.round(width * dpr));
+    canvas.height = Math.max(1, Math.round(height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function level(i, t) {
+    const a = Math.sin(i * 0.42 + t * 0.0011);
+    const b = Math.sin(i * 0.17 - t * 0.0007);
+    const c = Math.sin(i * 1.13 + t * 0.0019);
+    return (
+      0.22 +
+      0.26 * (a * 0.5 + 0.5) +
+      0.22 * (b * 0.5 + 0.5) +
+      0.12 * (c * 0.5 + 0.5)
+    );
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, width, height);
+    const barW = Math.max(1, (width - GAP * (BARS - 1)) / BARS);
+
+    for (let i = 0; i < BARS; i += 1) {
+      const v = reduce ? 0.45 : level(i, t);
+      const bh = Math.max(2, v * height);
+      ctx.fillStyle =
+        i % 9 === 0 ? "rgba(201,247,90,0.85)" : "rgba(242,239,232,0.26)";
+      ctx.fillRect(i * (barW + GAP), height - bh, barW, bh);
+    }
+
+    if (!reduce && visible) raf = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  start();
+
+  window.addEventListener("resize", () => {
+    resize();
+    if (reduce) draw(0);
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+      },
+      { threshold: 0 },
+    ).observe(canvas);
+  }
+})();
+
+/* ── 05. Pocket studio ───────────────────────── */
+(function initSequencer() {
+  const root = document.getElementById("studio");
+  const seqEl = document.getElementById("seq");
+  const playBtn = document.getElementById("seq-play");
+  const clearBtn = document.getElementById("seq-clear");
+  const tempo = document.getElementById("seq-tempo");
+  const bpmOut = document.getElementById("seq-bpm");
+  const readout = document.getElementById("studio-readout");
+  if (!root || !seqEl || !playBtn || !tempo || !bpmOut || !readout) return;
+
+  const STEPS = 16;
+
+  // C minor pocket. Each step of the bass row has its own pitch.
+  const BASS_NOTES = [
+    65.41, 65.41, 77.78, 98.0, 65.41, 58.27, 77.78, 87.31, 65.41, 65.41, 98.0,
+    77.78, 58.27, 58.27, 77.78, 98.0,
+  ];
+
+  const rows = [
+    {
+      id: "kick",
+      label: "Kick",
+      pattern: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    },
+    {
+      id: "snare",
+      label: "Snr",
+      pattern: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    },
+    {
+      id: "hat",
+      label: "Hat",
+      pattern: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    },
+    {
+      id: "bass",
+      label: "Bass",
+      pattern: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+      bass: true,
+    },
+  ];
+
+  let bpm = Number(tempo.value) || 92;
+  let audioCtx = null;
+  let master = null;
+  let noise = null;
+  let playing = false;
+  let step = 0;
+  let nextTime = 0;
+  let timer = null;
+  let raf = null;
+  let queue = [];
+
+  /* Build the grid */
+  rows.forEach((row) => {
+    const rowEl = document.createElement("div");
+    rowEl.className = "seq-row" + (row.bass ? " seq-row--bass" : "");
+
+    const label = document.createElement("span");
+    label.className = "seq-label";
+    label.textContent = row.label;
+
+    const steps = document.createElement("div");
+    steps.className = "seq-steps";
+    row.buttons = [];
+
+    row.pattern.forEach((on, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "step";
+      btn.setAttribute("aria-label", `${row.label} step ${i + 1}`);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) btn.classList.add("is-on");
+
+      btn.addEventListener("click", () => {
+        const active = btn.classList.toggle("is-on");
+        btn.setAttribute("aria-pressed", String(active));
+        row.pattern[i] = active ? 1 : 0;
+      });
+
+      steps.appendChild(btn);
+      row.buttons.push(btn);
+    });
+
+    rowEl.append(label, steps);
+    seqEl.appendChild(rowEl);
+  });
+
+  /* Audio */
+  function ensureAudio() {
+    if (audioCtx) return audioCtx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+
+    audioCtx = new AC();
+    master = audioCtx.createGain();
+    master.gain.value = 0.5;
+    master.connect(audioCtx.destination);
+
+    const frames = Math.floor(audioCtx.sampleRate * 0.5);
+    noise = audioCtx.createBuffer(1, frames, audioCtx.sampleRate);
+    const data = noise.getChannelData(0);
+    for (let i = 0; i < frames; i += 1) data[i] = Math.random() * 2 - 1;
+
+    return audioCtx;
+  }
+
+  function kick(t) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.exponentialRampToValueAtTime(46, t + 0.12);
+    gain.gain.setValueAtTime(0.9, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+    osc.connect(gain).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.36);
+  }
+
+  function snare(t) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = noise;
+    const band = audioCtx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 1900;
+    band.Q.value = 0.8;
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.45, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    src.connect(band).connect(gain).connect(master);
+    src.start(t);
+    src.stop(t + 0.2);
+
+    const body = audioCtx.createOscillator();
+    const bodyGain = audioCtx.createGain();
+    body.type = "triangle";
+    body.frequency.value = 185;
+    bodyGain.gain.setValueAtTime(0.22, t);
+    bodyGain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    body.connect(bodyGain).connect(master);
+    body.start(t);
+    body.stop(t + 0.12);
+  }
+
+  function hat(t) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = noise;
+    const high = audioCtx.createBiquadFilter();
+    high.type = "highpass";
+    high.frequency.value = 7800;
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.16, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+    src.connect(high).connect(gain).connect(master);
+    src.start(t);
+    src.stop(t + 0.06);
+  }
+
+  function bass(t, i) {
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = BASS_NOTES[i] || 65.41;
+    filter.type = "lowpass";
+    filter.frequency.value = 520;
+    filter.Q.value = 6;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    osc.connect(filter).connect(gain).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.34);
+  }
+
+  const voices = { kick, snare, hat, bass };
+
+  /* Transport */
+  function stepDuration() {
+    return 60 / bpm / 4;
+  }
+
+  function schedule() {
+    if (!audioCtx) return;
+    const ahead = 0.12;
+    while (nextTime < audioCtx.currentTime + ahead) {
+      const at = nextTime;
+      const index = step;
+      rows.forEach((row) => {
+        if (row.pattern[index]) voices[row.id](at, index);
+      });
+      queue.push({ step: index, time: at });
+      nextTime += stepDuration();
+      step = (step + 1) % STEPS;
+    }
+  }
+
+  function setCursor(index) {
+    rows.forEach((row) => {
+      row.buttons.forEach((btn, i) => {
+        btn.classList.toggle("is-cursor", i === index);
+      });
+    });
+  }
+
+  function paint() {
+    if (!playing) return;
+    const now = audioCtx.currentTime;
+    while (queue.length && queue[0].time <= now + 0.03) {
+      const item = queue.shift();
+      setCursor(item.step);
+    }
+    raf = requestAnimationFrame(paint);
+  }
+
+  function start() {
+    if (!ensureAudio()) {
+      readout.textContent = "AUDIO OFFLINE";
+      return;
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    playing = true;
+    step = 0;
+    queue = [];
+    nextTime = audioCtx.currentTime + 0.06;
+
+    root.classList.add("is-playing");
+    playBtn.querySelector(".label").textContent = "Stop";
+    readout.textContent = "PLAYING";
+    setCursor(-1);
+
+    if (timer) clearInterval(timer);
+    timer = setInterval(schedule, 25);
+    schedule();
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(paint);
+  }
+
+  function stop() {
+    playing = false;
+    if (timer) clearInterval(timer);
+    timer = null;
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    queue = [];
+    root.classList.remove("is-playing");
+    playBtn.querySelector(".label").textContent = "Play pattern";
+    readout.textContent = "STOPPED";
+    setCursor(-1);
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (playing) stop();
+    else start();
+  });
+
+  tempo.addEventListener("input", () => {
+    bpm = Number(tempo.value) || 92;
+    bpmOut.textContent = String(bpm);
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      rows.forEach((row) => {
+        row.pattern.fill(0);
+        row.buttons.forEach((btn) => {
+          btn.classList.remove("is-on");
+          btn.setAttribute("aria-pressed", "false");
+        });
+      });
+    });
+  }
+
+  // Never keep playing in a background tab.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && playing) stop();
+  });
+})();
+
+/* ── 06. Skill popovers ──────────────────────── */
 const GH = "https://github.com/Samuelzulu/";
 
 const SKILL_PROJECTS = {
@@ -208,7 +564,7 @@ const SKILL_PROJECTS = {
         name: "This portfolio",
         link: GH + "samuelzulu.github.io",
         summary:
-          "Custom design system with CSS variables, dark mode and a fully responsive layout.",
+          "Custom design system with tokens, fluid type, motion and a fully responsive layout.",
       },
       {
         name: "Svens Web",
@@ -238,7 +594,7 @@ const SKILL_PROJECTS = {
         link: GH + "svens-web",
         tag: "Client",
         summary:
-          "React site with a testimonials carousel, a merch shop on Supabase and a serverless contact form.",
+          "React site with a testimonials carousel, a Supabase merch shop, an EmailJS contact form and a Vercel order-mail function.",
       },
       {
         name: "Zambia Real Estate Platform",
@@ -331,8 +687,6 @@ const SKILL_PROJECTS = {
       .join("");
   }
 
-  // Place the popover just under the chip, clamped inside the section,
-  // with the arrow pointing at the chip.
   function position(chip) {
     const wrapRect = wrap.getBoundingClientRect();
     const chipRect = chip.getBoundingClientRect();
@@ -381,23 +735,48 @@ const SKILL_PROJECTS = {
 
   closeBtn.addEventListener("click", () => close({ returnFocus: true }));
 
-  // Click outside closes it
   document.addEventListener("click", (e) => {
     if (activeChip && !popover.contains(e.target)) close();
   });
 
-  // Escape closes it
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") close({ returnFocus: true });
   });
 
-  // Keep it attached to the chip if the layout changes
   window.addEventListener("resize", () => {
     if (activeChip) position(activeChip);
   });
 })();
 
-// ── Contact Form Success Message ────────────────
+/* ── 07. Footer: year + local time ───────────── */
+(function initFooter() {
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  const clockEl = document.getElementById("local-time");
+  if (!clockEl) return;
+
+  let formatter;
+  try {
+    formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Toronto",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+  } catch (err) {
+    return;
+  }
+
+  function tick() {
+    clockEl.textContent = `Montréal ${formatter.format(new Date())}`;
+  }
+
+  tick();
+  setInterval(tick, 30000);
+})();
+
+/* ── 08. Contact form confirmation ───────────── */
 if (new URLSearchParams(location.search).get("sent") === "1") {
   const contactForm = document.querySelector(".contact-form");
   if (contactForm) {
@@ -405,7 +784,6 @@ if (new URLSearchParams(location.search).get("sent") === "1") {
       "beforebegin",
       '<p class="form-success" role="status">Thanks! Your message was sent. I\'ll get back to you soon.</p>',
     );
-    // Clean the URL so a refresh doesn't show the message again
     history.replaceState(null, "", location.pathname);
   }
 }
