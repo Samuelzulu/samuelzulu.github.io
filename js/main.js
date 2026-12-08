@@ -467,7 +467,7 @@ const SKILL_PROJECTS = {
         name: "Well-Being Scheduler",
         link: GH + "wellbeing-scheduler",
         summary:
-          "FastAPI scheduling engine that generates balanced 7-day plans, with a Claude-powered AI mentor and 164 Pytest tests.",
+          "FastAPI scheduling engine that generates balanced 7-day plans, covered by 164 Pytest tests.",
       },
       {
         name: "Smart Email Manager",
@@ -615,7 +615,7 @@ const SKILL_PROJECTS = {
       {
         name: "Team projects",
         summary:
-          "Branches and pull requests on Smart Course Companion (SOEN 287 team) and the Zambia Real Estate Platform.",
+          "Branches and pull requests on the Smart Course Companion team project and the Zambia Real Estate Platform.",
       },
     ],
   },
