@@ -1,5 +1,5 @@
 /* ============================================================
-   SAMUEL ZULU — "SIDE A / SIDE B"
+   SAMUEL ZULU: "SIDE A / SIDE B"
    A portfolio built like a record sleeve + dev console.
 
    01. Tokens & reset
@@ -74,7 +74,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Film grain over everything — the "pressed on vinyl" texture. */
+/* Film grain over everything: the "pressed on vinyl" texture. */
 body::after {
   content: "";
   position: fixed;
@@ -2399,7 +2399,7 @@ h4 {
     gap: 0.45rem 0.9rem;
   }
 
-  /* Dots dangle at line ends once the role wraps — drop them on phones. */
+  /* Dots dangle at line ends once the role wraps; drop them on phones. */
   .hero-role .sep {
     display: none;
   }

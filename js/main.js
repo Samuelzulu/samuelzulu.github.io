@@ -1,5 +1,5 @@
 /* ============================================================
-   SAMUEL ZULU — portfolio scripts
+   SAMUEL ZULU: portfolio scripts
    01. Mobile menu
    02. Scroll reveal
    03. Tracklist accordions
